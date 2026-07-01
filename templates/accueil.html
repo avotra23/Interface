@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title></title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="">
+        <script src="../static/js/quiz.js"></script>
+    </head>
+    <body>
+        <!--[if lt IE 7]>
+            <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="#">upgrade your browser</a> to improve your experience.</p>
+        <![endif]-->
+    
+        <!-- Titre dynamique pour le Quiz -->
+        <h1 id="quiz-title"></h1>
+
+        <!-- Conteneur pour afficher les questions proprement -->
+        <div id="quiz-container"></div>
+    </body>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", async function() {
+        const quizContainer = document.getElementById('quiz-container');
+        const quizTitle = document.getElementById('quiz-title');
+        
+        // 1. Attendre que la fonction asynchrone récupère les données
+        const listeQuiz = await GetData(); 
+        
+        const donner = listeQuiz[0];
+        let title = donner.titre + " " + donner.kilasy_anarana + "" + donner.kilasy_sokajy;
+        
+        const listefanontaniana = donner.fanontaniana;
+        listefanontaniana.forEach((fan,index) =>{
+            const questElem = document.createElement('div');
+            questElem.innerHTML = `<p>Fanontaniana ${index+1}: ${fan.texte}</p>`;
+            
+            quizContainer.appendChild(questElem);
+
+        });
+
+
+        
+    });
+    </script>
+</html>
+</html>
